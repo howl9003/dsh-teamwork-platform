@@ -1,9 +1,5 @@
 import { catalogEntry, catalogVendors, PROVIDER_CATALOG, providerMark } from '@dsh-teamwork/shared';
-import { afterEach, expect, it, vi } from 'vitest';
-
-import { api } from '@/lib/api';
-vi.mock('@/lib/api', () => ({ api: vi.fn() }));
-afterEach(() => vi.resetAllMocks());
+import { expect, it } from 'vitest';
 
 import en from '@/messages/en.json';
 import zh from '@/messages/zh-CN.json';
@@ -18,20 +14,9 @@ it('uses each plan vendor and region metered offering for reference pricing', ()
   expect(pricingProvider('custom')).toBe('custom');
 });
 
-it('imports metered rates while retaining plan capabilities and the actual pricing source', async () => {
-  vi.mocked(api).mockResolvedValueOnce({ models: [{ id: 'MiniMax-M2.7', provider: 'minimax-cn-coding-plan', contextWindow: 205000, prices: { input: '0', output: '0' } }], usdToCny: '7' })
-    .mockResolvedValueOnce({ models: [{ id: 'MiniMax-M2.7', provider: 'minimax-cn', contextWindow: 100000, prices: { input: '1', output: '2', cacheRead: '0.1' } }], usdToCny: '7' });
-  const result = await lookupReference('team', 'minimax-cn-coding-plan', 'MiniMax-M2.7');
-  expect(result?.details.contextWindow).toBe(205000);
-  expect(result?.rates).toEqual({ input: '7', output: '14', cacheRead: '0.7', cacheWrite: '7' });
-  expect(result?.from).toBe('minimax-cn / MiniMax-M2.7');
-  expect(api).toHaveBeenLastCalledWith('teams/team/model-metadata/lookup', { body: { source: 'models_dev', provider: 'minimax-cn', query: 'MiniMax-M2.7', pricing: true } });
-});
-
-it('does not fall back to free plan rates when the metered reference is missing', async () => {
-  vi.mocked(api).mockResolvedValueOnce({ models: [{ id: 'm', provider: 'minimax-coding-plan', prices: { input: '0', output: '0' } }], usdToCny: '7' })
-    .mockResolvedValueOnce({ models: [], usdToCny: '7' });
-  expect((await lookupReference('team', 'minimax-coding-plan', 'm'))?.rates).toBeNull();
+it('never performs automatic external reference lookups in the local-first fork', async () => {
+  expect(await lookupReference('team', 'minimax-cn-coding-plan', 'MiniMax-M2.7')).toBeNull();
+  expect(await lookupReference('team', 'openrouter', 'm')).toBeNull();
 });
 
 it('converts automatically supplied FX to simple rates without floating point drift', () => {

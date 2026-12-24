@@ -18,7 +18,6 @@ import { useLocale, useTranslations } from 'use-intl';
 import { confirmAction } from '@/components/confirm';
 import { CopyButton } from '@/components/copy-button';
 import { ProviderMark } from '@/components/provider-mark';
-import { ModelMetadataLookup } from '@/components/team/model-metadata';
 import { Select } from '@/components/ui/select';
 import { Failure } from '@/components/page';
 import { PageHeader } from '@/components/team/console-shell';
@@ -609,10 +608,9 @@ function ConnectPanel({
           </div>
         )}
 
-        {connected && manual && typed.id.trim() && <div className="flex flex-col gap-3">
+        {connected && manual && typed.id.trim() && (
           <ModelFields value={typedDetails} disabled={pending} change={setTypedDetails} />
-          <ModelMetadataLookup key={typed.id.trim()} teamId={teamId} provider={referenceProvider} model={typed.id.trim()} current={{ contextWindow: typedDetails.contextWindow, maxTokens: typedDetails.maxTokens, vision: typedDetails.vision, reasoningEfforts: typedDetails.reasoningEfforts }} disabled={pending} apply={(values) => setTypedDetails((current) => ({ ...current, ...values }))} />
-        </div>}
+        )}
 
         <DialogFooter>
           {pick && !connected && !existing && (
@@ -744,7 +742,6 @@ function EditModelDialog({ teamId, reload, model, referenceProvider, onClose }: 
             <Input id="edit-model-id" className="font-mono" value={modelId} onChange={(e) => setModelId(e.target.value)} pattern="[A-Za-z0-9][A-Za-z0-9._:\-]{0,63}" maxLength={64} required />
           </Field>
           <ModelFields value={details} change={setDetails} disabled={pending} />
-          <ModelMetadataLookup teamId={teamId} provider={referenceProvider} model={model.data.model} current={{ contextWindow: details.contextWindow, maxTokens: details.maxTokens, vision: details.vision, reasoningEfforts: details.reasoningEfforts }} disabled={pending} apply={(values) => setDetails((current) => ({ ...current, ...values }))} />
           <DialogFooter>
             <Button type="submit" disabled={pending}>
               {t('save')}

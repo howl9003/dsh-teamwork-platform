@@ -1,6 +1,6 @@
 import { PROVIDER_CATALOG } from '@dsh-teamwork/shared';
 
-import { api, type Schemas } from './api';
+import type { Schemas } from './api';
 
 export type ModelMetadata = Schemas['ModelMetadata'];
 export const REASONING_EFFORTS = ['minimal', 'low', 'medium', 'high', 'xhigh', 'max'] as const;
@@ -107,20 +107,10 @@ export function referenceFrom(models: ModelMetadata[], model: string, usdToCny: 
 }
 
 export async function lookupReference(teamId: string, provider: string, model: string): Promise<Reference | null> {
-  try {
-    const found = await api<{ models: ModelMetadata[]; usdToCny?: string }>(`teams/${teamId}/model-metadata/lookup`, {
-      body: { source: referenceSource(provider), provider, query: model.trim(), pricing: true },
-    });
-    const reference = referenceFrom(found.models, model, found.usdToCny, provider);
-    const metered = pricingProvider(provider);
-    if (metered === provider) return reference;
-    const prices = await api<{ models: ModelMetadata[]; usdToCny?: string }>(`teams/${teamId}/model-metadata/lookup`, {
-      body: { source: referenceSource(metered), provider: metered, query: model.trim(), pricing: true },
-    });
-    const priced = referenceFrom(prices.models, model, prices.usdToCny, metered);
-    // Keep the plan's capabilities, but never mistake its zero subscription costs for token rates.
-    return reference || priced ? { from: priced?.from ?? `${metered} / ${model}`, details: reference?.details ?? {}, rates: priced?.rates ?? null } : null;
-  } catch {
-    return null;
-  }
+  // Local-first fork: reference suggestions are deliberately offline. Rates
+  // and model limits are entered manually by the team administrator.
+  void teamId;
+  void provider;
+  void model;
+  return null;
 }
