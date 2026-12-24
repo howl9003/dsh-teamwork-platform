@@ -32,7 +32,7 @@ The production Go server does not call `os/exec`, `eval`, or equivalent process-
 
 - **Model lookup and pricing integrations removed.** `server/modelmeta` no longer contains HTTP clients or endpoints for Models.dev, OpenRouter, or Frankfurter. `Search`, `Endpoints`, and `ExchangeRate` are offline stubs returning `ErrDisabled`/empty values. The admin UI controls that called them were removed, and automatic reference lookup now returns nothing. Administrators enter model limits and token rates manually. The legacy API route remains only as a disabled compatibility error and makes no outbound request.
 - `compose.yaml` no longer pulls `ghcr.io/dsh-teamwork/server`; it builds this checkout as `dsh-teamwork-hardened:local`.
-- Published port binds to **`127.0.0.1`** by default. Expose it only through your own HTTPS reverse proxy or private tunnel.
+- Published port binds to **`127.0.0.1`** by default. A private tunnel connector on another LAN host can set `BIND_ADDRESS` to this host's LAN address. Expose it only through your own HTTPS reverse proxy or private tunnel; never expose the plain-HTTP port directly to the internet.
 - `ALLOW_PRIVATE_PROVIDERS` defaults to **false** in Compose. Enable it explicitly only when every team administrator is trusted to configure private-network model endpoints.
 - The web console no longer falls back to `www.dshteamwork.com/cloud`; the hosted-service menu item appears only when the deployment explicitly supplies its own `workspace.cloudLink`.
 - Support/contact and repository links in the public console point at this fork.

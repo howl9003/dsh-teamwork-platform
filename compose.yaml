@@ -2,8 +2,9 @@
 # it never pulls the upstream hosted image implicitly. Every setting comes from
 # a `.env` beside this file; set DATABASE_URL there to use Postgres or MySQL.
 #
-# The port is published on loopback only. Put your own TLS reverse proxy or
-# private tunnel in front of it; never expose this port directly to the internet.
+# The port is published on loopback by default. A private tunnel connector on
+# another LAN host can set BIND_ADDRESS to this host's LAN address. Never expose
+# this plain-HTTP port directly to the internet; terminate TLS at the proxy.
 name: dsh-teamwork-hardened
 
 services:
@@ -25,7 +26,7 @@ services:
       # only when every team administrator is trusted to address private networks.
       ALLOW_PRIVATE_PROVIDERS: ${ALLOW_PRIVATE_PROVIDERS:-false}
     ports:
-      - 127.0.0.1:${PORT:-3000}:3000
+      - ${BIND_ADDRESS:-127.0.0.1}:${PORT:-3000}:3000
     volumes:
       - data:/data
     restart: unless-stopped
