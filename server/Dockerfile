@@ -20,7 +20,7 @@ RUN pnpm install --frozen-lockfile --ignore-scripts --filter @dsh-teamwork/web..
   && pnpm --filter @dsh-teamwork/web build \
   && pnpm --filter @dsh-teamwork/manage build
 
-FROM --platform=$BUILDPLATFORM golang:1.26-bookworm AS server
+FROM --platform=$BUILDPLATFORM golang:1.26.12-bookworm AS server
 WORKDIR /src/server
 COPY server/go.mod server/go.sum ./
 RUN go mod download

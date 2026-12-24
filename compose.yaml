@@ -1,14 +1,14 @@
-# Self-hosting: the server image, its SQLite file and its secrets in one
-# volume (README.md, "Self-hosting"). Every setting comes from a `.env` beside
-# this file; set DATABASE_URL there to use Postgres or MySQL instead.
+# Hardened local-first fork. This builds the reviewed source in this checkout;
+# it never pulls the upstream hosted image implicitly. Every setting comes from
+# a `.env` beside this file; set DATABASE_URL there to use Postgres or MySQL.
 #
-# On its own, this file pulls the released image; in a checkout,
-# `docker compose up -d --build` builds the same image from source instead.
-name: dsh-teamwork
+# The port is published on loopback only. Put your own TLS reverse proxy or
+# private tunnel in front of it; never expose this port directly to the internet.
+name: dsh-teamwork-hardened
 
 services:
   server:
-    image: ghcr.io/dsh-teamwork/server:latest
+    image: dsh-teamwork-hardened:local
     build:
       context: .
       dockerfile: server/Dockerfile
@@ -21,10 +21,11 @@ services:
       HOST: 0.0.0.0
       PORT: 3000
       APP_URL: ${APP_URL:-http://localhost:${PORT:-3000}}
-      # One team on its own network: its models may live beside it (ADR 0006).
-      ALLOW_PRIVATE_PROVIDERS: ${ALLOW_PRIVATE_PROVIDERS:-true}
+      # Secure default: public HTTPS providers only. Set true explicitly in .env
+      # only when every team administrator is trusted to address private networks.
+      ALLOW_PRIVATE_PROVIDERS: ${ALLOW_PRIVATE_PROVIDERS:-false}
     ports:
-      - ${PORT:-3000}:3000
+      - 127.0.0.1:${PORT:-3000}:3000
     volumes:
       - data:/data
     restart: unless-stopped

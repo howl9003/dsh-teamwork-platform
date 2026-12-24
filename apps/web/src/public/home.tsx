@@ -283,7 +283,7 @@ function SiteHeader({ locale, signedIn, workspace }: HomeProps) {
         <div className="grid divide-y whitespace-normal border-y p-1 lg:max-h-[calc(100dvh-5rem)] lg:overflow-y-auto lg:grid-cols-[18rem_1fr] lg:divide-x lg:divide-y-0 lg:rounded-xl lg:border lg:bg-background lg:p-3 lg:shadow-xl">
           <div className="py-2 lg:px-2">
             <p className={menuHeading}>{t('nav.clients')}</p>
-            <a href="https://github.com/dsh-teamwork/dsh-teamwork" target="_blank" rel="noopener noreferrer" className={menuLink}>
+            <a href="https://github.com/howl9003/dsh-teamwork" target="_blank" rel="noopener noreferrer" className={menuLink}>
               <span className={menuTitle}>
                 <span className="grid size-5 shrink-0 place-items-center"><SidebarIcon /></span>
                 {t('nav.plugin')}<ExternalLink aria-hidden className="size-3.5" />
@@ -300,10 +300,12 @@ function SiteHeader({ locale, signedIn, workspace }: HomeProps) {
               </a>
               <StoreLinks iconsOnly label={t('everywhere.phone.platformsLabel')} />
             </div>
-            <a href={workspace?.cloudLink?.href ?? 'https://www.dshteamwork.com/cloud'} className={menuLink}>
-              <span className={menuTitle}><Cloud aria-hidden className="size-5 p-0.5" />{t('pricing.hostedTitle')}</span>
-              <span className={menuHint}>{t('nav.cloudHint')}</span>
-            </a>
+            {workspace?.cloudLink && (
+              <a href={workspace.cloudLink.href} className={menuLink}>
+                <span className={menuTitle}><Cloud aria-hidden className="size-5 p-0.5" />{t('pricing.hostedTitle')}</span>
+                <span className={menuHint}>{t('nav.cloudHint')}</span>
+              </a>
+            )}
             <a href={COMMUNITY_REPO} target="_blank" rel="noopener noreferrer" className={menuLink}>
               <span className={menuTitle}>
                 <Github aria-hidden className="size-5 p-0.5" />{t('nav.community')}<ExternalLink aria-hidden className="size-3.5" />
@@ -677,7 +679,7 @@ export function HomePage(props: HomeProps) {
                     </td>
                     <td className="px-4 py-4">
                       <Button asChild size="sm" variant="outline">
-                        <a href="mailto:support@dshteamwork.com">{t('pricing.contact')}</a>
+                        <a href="https://github.com/howl9003/dsh-teamwork-platform/issues">{t('pricing.contact')}</a>
                       </Button>
                     </td>
                   </tr>

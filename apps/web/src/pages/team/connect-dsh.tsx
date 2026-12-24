@@ -25,8 +25,8 @@ import { useSession } from '@/lib/session';
 const LOGIN = 'teamwork dsh login';
 /** The plugin's npm name, what DSH installs (the plugin's README, "Install"). */
 const PLUGIN = '@dsh-teamwork/dsh-teamwork';
-/** The server the plugin signs in to unless told otherwise (the plugin's `DEFAULT_SERVER`); any other needs saying. */
-const PLUGIN_DEFAULT_SERVER = 'https://www.dshteamwork.com';
+/** The plugin fork signs in locally unless configured otherwise; every remote self-hosted server therefore needs saying. */
+const PLUGIN_DEFAULT_SERVER = 'http://localhost:3800';
 type RelayHost = Schemas['RelayHost'];
 
 /** The reader's own DSH: their computers on the relay, most recently seen first, and how far connecting it has got. */
@@ -221,7 +221,7 @@ export function SignInSteps() {
       <Command text={PLUGIN} />
       <span>{t('signIn.login')}</span>
       <Command text={LOGIN} />
-      {/* The plugin signs in to the hosted service unless told otherwise: any other server is worth saying. */}
+          {/* The plugin fork defaults to loopback: any deployed server is worth stating explicitly. */}
       {server !== PLUGIN_DEFAULT_SERVER && <span className="[overflow-wrap:anywhere]">{t.rich('signIn.server', { server, code })}</span>}
       <span className="text-xs">{t('signIn.waiting')}</span>
     </div>
@@ -252,4 +252,3 @@ export function Mark({ n, done }: { n: number; done: boolean }) {
     </span>
   );
 }
-

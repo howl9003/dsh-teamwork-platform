@@ -17,10 +17,14 @@ packages:
 # React is pinned rather than ranged so every app resolves one React instance
 # through this store.
 overrides:
+  '@libp2p/crypto': '5.2.2'
   '@types/react': '19.2.18'
   '@types/react-dom': '19.1.0'
+  dompurify: '3.5.2'
   react: '19.2.0'
   react-dom: '19.2.0'
+  yaml: '2.9.1'
+  zod: '4.6.7'
 
 # Native build steps the apps' toolchains bring in (the closed mobile app's
 # among them), allowed as router9 and vizfor allow them, so an install says

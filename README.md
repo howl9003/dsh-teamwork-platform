@@ -4,13 +4,17 @@
 
 English · [简体中文](README.zh-CN.md)
 
+> **Unofficial hardened local-first fork (`howl9003/dsh-teamwork-platform`).** Not affiliated with or endorsed by Shushuo Ltd.
+> This fork does not default to the upstream hosted service. Compose builds and runs the reviewed local source only.
+> See [FORK.md](FORK.md) for the security changes and NAS/self-hosting notes.
+
 [![CI](https://github.com/dsh-teamwork/dsh-teamwork-platform/actions/workflows/ci.yaml/badge.svg)](https://github.com/dsh-teamwork/dsh-teamwork-platform/actions/workflows/ci.yaml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
 **Publish your team's DSH models, plugins and skills from one place.**
 
 This is the open-source community server and web console for
-[DSH Teamwork](https://www.dshteamwork.com). Administrators publish shared
+DSH Teamwork. Administrators publish shared
 resources; members connect through the
 [DSH plugin](https://github.com/dsh-teamwork/dsh-teamwork). Team model calls
 use the server's gateway, keeping provider keys on the server.
@@ -37,30 +41,25 @@ it does not install plugins on their computers.
 
 | Route | Start here |
 | --- | --- |
-| Hosted service | Open [www.dshteamwork.com](https://www.dshteamwork.com), create/join a team, then install the DSH plugin. |
 | Self-hosted community edition | Run the prebuilt image with Docker Compose, `npx @dsh-teamwork/server`, or a release binary. |
-| DSH plugin | Install `@dsh-teamwork/dsh-teamwork` in your DSH host; it connects to either service. |
+| Hardened fork | Use this repository's [compose.yaml](compose.yaml) to build locally; it binds the published port to loopback. |
+| DSH plugin | Install the hardened `howl9003/dsh-teamwork` fork in your DSH host; it defaults to loopback and refuses upstream-hosted domains. |
 
-The hosted relay and matching Teamwork mobile App are separate from this
-community server. The hosted service also owns its commercial account/payment
-features. Community team configuration, resource review and reference budgets
-run without those components.
+The upstream hosted relay and Teamwork mobile App are separate from the
+community server. This fork has no hosted-service default and does not include
+the closed commercial wallet/payment components.
 
 ## Self-host with Docker
 
-Requires Docker and Docker Compose. Download `compose.yaml` into an empty
-folder; Compose pulls the prebuilt image `ghcr.io/dsh-teamwork/server`
-(amd64 and arm64):
+Requires Docker and Docker Compose. Clone this fork and build its reviewed
+source locally. The compose file never pulls the upstream image implicitly:
 
 ```sh
-mkdir dsh-teamwork && cd dsh-teamwork
-curl -fsSLO https://raw.githubusercontent.com/dsh-teamwork/dsh-teamwork-platform/main/compose.yaml
-docker compose up -d
+git clone https://github.com/howl9003/dsh-teamwork-platform.git
+cd dsh-teamwork-platform
+docker compose up -d --build
 docker compose logs server
 ```
-
-To build from source instead, clone this repository and run
-`docker compose up -d --build` in it.
 
 Open the console and create the first account, which its sign-in page offers
 until one exists. The local
@@ -81,7 +80,7 @@ storage, first accounts, upgrades, verification and backups.
 ## Connect DSH and start a team session
 
 In **DSH Desktop**, open **Plugins → Add plugin**, install
-`@dsh-teamwork/dsh-teamwork`, enable it, and follow any restart prompt.
+  the hardened plugin fork from `github:howl9003/dsh-teamwork`, enable it, and follow any restart prompt.
 For a **CLI web profile**:
 
 ```sh

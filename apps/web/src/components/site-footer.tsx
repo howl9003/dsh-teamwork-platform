@@ -12,9 +12,9 @@ import type { ReactNode } from 'react';
 import { useTranslations } from 'use-intl';
 
 /** The community edition: the open half of this product (ADR 0005), self-hosted. */
-export const COMMUNITY_REPO = 'https://github.com/dsh-teamwork/dsh-teamwork-platform';
+export const COMMUNITY_REPO = 'https://github.com/howl9003/dsh-teamwork-platform';
 /** Where a problem with the plugin or the service is reported. */
-export const ISSUES_URL = 'https://github.com/dsh-teamwork/dsh-teamwork/issues';
+export const ISSUES_URL = 'https://github.com/howl9003/dsh-teamwork/issues';
 
 /**
  * Whether this build published `/privacy` and `/terms`: LEGAL_DIR, or an edition's `publicPages({ legal: true })`
